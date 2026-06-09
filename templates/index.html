@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="mb-4">
+  <h1>Livros cadastrados</h1>
+  <p class="text-muted">CRUD simples com Flask, persistência em JSON e consumo da API Open Library no backend.</p>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><strong>Total:</strong> {{ estatisticas.total }}</div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><strong>Lidos:</strong> {{ estatisticas.lidos }}</div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><strong>Média das notas:</strong> {{ estatisticas.media_notas }}</div></div></div>
+</div>
+
+<form class="row mb-3" method="get">
+  <div class="col-md-10"><input class="form-control" name="busca" value="{{ busca }}" placeholder="Buscar por título, autor ou status"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filtrar</button></div>
+</form>
+
+<table class="table table-striped table-bordered bg-white">
+  <thead><tr><th>Título</th><th>Autor</th><th>Dados complementares da API</th><th>Nota</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for livro in livros %}
+      <tr>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.autor }}</td>
+        <td>
+          Título retornado pela API: {{ livro.titulo_api or 'não encontrado' }}<br>
+          Ano da primeira publicação: {{ livro.ano_primeira_publicacao or 'não encontrado' }}<br>
+          Edições encontradas: {{ livro.quantidade_edicoes or 'não encontrado' }}<br>
+          ISBN exemplo: {{ livro.isbn_api or 'não encontrado' }}
+        </td>
+        <td>{{ livro.nota }}</td>
+        <td>{{ livro.status }}</td>
+        <td>
+          <a class="btn btn-sm btn-warning" href="{{ url_for('editar', livro_id=livro.id) }}">Editar</a>
+          <form action="{{ url_for('excluir', livro_id=livro.id) }}" method="post" class="d-inline">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Excluir este livro?')">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="text-center">Nenhum livro cadastrado.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

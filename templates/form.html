@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>{{ acao }} livro</h1>
+<form method="post" class="card card-body bg-white">
+  <div class="mb-3">
+    <label class="form-label">Título</label>
+    <input class="form-control" name="titulo" value="{{ livro.titulo if livro else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Autor</label>
+    <input class="form-control" name="autor" value="{{ livro.autor if livro else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nota de 0 a 10</label>
+    <input class="form-control" type="number" name="nota" min="0" max="10" value="{{ livro.nota if livro else '8' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select class="form-select" name="status">
+      {% for opcao in ['Quero ler', 'Lendo', 'Lido'] %}
+        <option value="{{ opcao }}" {% if livro and livro.status == opcao %}selected{% endif %}>{{ opcao }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary">{{ acao }}</button>
+</form>
+{% endblock %}
