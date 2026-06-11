@@ -4,85 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relatório - Frameworks Web Back-end</title>
-  <style>
-    body{font-family:Arial,sans-serif;line-height:1.6;max-width:960px;margin:40px auto;padding:0 20px;color:#222}
-    h1,h2{color:#183153} code{background:#eee;padding:2px 5px;border-radius:4px}
-    table{border-collapse:collapse;width:100%;margin:18px 0} th,td{border:1px solid #ccc;padding:10px;text-align:left;vertical-align:top} th{background:#f2f5fa}
-    .obs{background:#fff8db;border-left:4px solid #e5b800;padding:12px;margin:18px 0}
-    .botao-sistema{display:inline-block;background:#183153;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:bold;margin:8px 0 24px}
-    .botao-sistema:hover{background:#274d80}
-  </style>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <h1>Frameworks Web Back-end e Projeto Prático</h1>
-  <p>Este relatório apresenta o estudo sobre frameworks e o projeto prático desenvolvido. Para acessar o sistema implementado, clique no botão abaixo.</p>
-  <p><a class="botao-sistema" href="{{ url_for('sistema') }}">Acessar a Biblioteca Pessoal</a></p>
+
+  <p>
+    Este relatório apresenta o estudo sobre frameworks e o projeto prático desenvolvido.
+    Para acessar o sistema implementado, clique no botão abaixo.
+  </p>
+
+  <p>
+    <a class="botao-sistema" href="{{ url_for('sistema') }}">
+      Acessar a Biblioteca Pessoal
+    </a>
+  </p>
 
   <h2>1. O que são frameworks?</h2>
-  <p>Frameworks são estruturas de desenvolvimento que fornecem um conjunto de bibliotecas, padrões, ferramentas e convenções para facilitar a criação de aplicações. Em vez de desenvolver tudo do zero, o programador utiliza recursos já organizados pelo framework, como roteamento, templates, acesso a banco de dados, autenticação, validação, segurança e estrutura de pastas.</p>
-  <p>Na programação Web back-end, frameworks são usados para construir a parte do sistema que roda no servidor. Essa camada recebe requisições HTTP, executa regras de negócio, acessa dados, integra APIs externas e retorna páginas HTML ou outros tipos de resposta ao usuário.</p>
+
+  <p>
+    Frameworks são estruturas de desenvolvimento que fornecem um conjunto de bibliotecas,
+    padrões, ferramentas e convenções para facilitar a criação de aplicações. Em vez de
+    desenvolver tudo do zero, o programador utiliza recursos já organizados pelo framework,
+    como roteamento, templates, acesso a banco de dados, autenticação, validação, segurança
+    e estrutura de pastas.
+  </p>
+
+  <p>
+    Na programação Web back-end, frameworks são usados para construir a parte do sistema
+    que roda no servidor. Essa camada recebe requisições HTTP, executa regras de negócio,
+    acessa dados, integra APIs externas e retorna páginas HTML ou outros tipos de resposta
+    ao usuário.
+  </p>
 
   <h2>2. Frameworks Web back-end selecionados</h2>
+
   <table>
     <thead>
-      <tr><th>Linguagem</th><th>Framework</th><th>Propósito</th><th>Diferencial</th></tr>
+      <tr>
+        <th>Linguagem</th>
+        <th>Framework</th>
+        <th>Propósito</th>
+        <th>Diferencial</th>
+      </tr>
     </thead>
+
     <tbody>
       <tr>
         <td>Python</td>
         <td>Flask</td>
-        <td>Criar aplicações Web back-end de forma simples e flexível, utilizando rotas, templates HTML, formulários, tratamento de requisições e integração com arquivos, bancos de dados ou APIs.</td>
-        <td>É um microframework leve e fácil de aprender. Seu diferencial é permitir que o desenvolvedor tenha liberdade para organizar o projeto e escolher as bibliotecas necessárias, sendo ideal para aplicações pequenas, APIs e projetos acadêmicos.</td>
+        <td>
+          Criar aplicações Web back-end de forma simples e flexível, utilizando rotas,
+          templates HTML, formulários, tratamento de requisições e integração com arquivos,
+          bancos de dados ou APIs.
+        </td>
+        <td>
+          É um microframework leve e fácil de aprender. Seu diferencial é permitir que o
+          desenvolvedor tenha liberdade para organizar o projeto e escolher as bibliotecas
+          necessárias, sendo ideal para aplicações pequenas, APIs e projetos acadêmicos.
+        </td>
       </tr>
+
       <tr>
         <td>Java</td>
         <td>Spring Boot</td>
-        <td>Criar aplicações Java independentes e prontas para produção, geralmente usadas em APIs, sistemas corporativos e microsserviços.</td>
-        <td>Reduz a configuração manual tradicional do ecossistema Spring e permite executar aplicações com servidor embutido, facilitando a criação e o deploy.</td>
+        <td>
+          Criar aplicações Java independentes e prontas para produção, geralmente usadas em
+          APIs, sistemas corporativos e microsserviços.
+        </td>
+        <td>
+          Reduz a configuração manual tradicional do ecossistema Spring e permite executar
+          aplicações com servidor embutido, facilitando a criação e o deploy.
+        </td>
       </tr>
+
       <tr>
         <td>PHP</td>
         <td>Laravel</td>
-        <td>Desenvolver aplicações Web modernas em PHP com rotas, controllers, migrations, ORM Eloquent, filas, autenticação e templates Blade.</td>
-        <td>Destaca-se pela sintaxe expressiva, ecossistema amplo e ferramentas integradas que agilizam tarefas comuns do desenvolvimento Web.</td>
+        <td>
+          Desenvolver aplicações Web modernas em PHP com rotas, controllers, migrations,
+          ORM Eloquent, filas, autenticação e templates Blade.
+        </td>
+        <td>
+          Destaca-se pela sintaxe expressiva, ecossistema amplo e ferramentas integradas
+          que agilizam tarefas comuns do desenvolvimento Web.
+        </td>
       </tr>
+
       <tr>
         <td>JavaScript</td>
         <td>Express.js</td>
-        <td>Criar aplicações Web e APIs usando JavaScript no ambiente Node.js.</td>
-        <td>É minimalista e flexível, permitindo que o desenvolvedor escolha bibliotecas complementares conforme a necessidade do projeto.</td>
+        <td>
+          Criar aplicações Web e APIs usando JavaScript no ambiente Node.js.
+        </td>
+        <td>
+          É minimalista e flexível, permitindo que o desenvolvedor escolha bibliotecas
+          complementares conforme a necessidade do projeto.
+        </td>
       </tr>
     </tbody>
   </table>
 
   <h2>3. Projeto prático</h2>
-  <p>O projeto desenvolvido chama-se <strong>Biblioteca Pessoal</strong>. Ele foi implementado com o framework <strong>Flask</strong>, em Python. O Flask é um framework Web back-end utilizado para criar aplicações Web em Python. Ele permite definir rotas, receber requisições do usuário, processar dados no servidor, renderizar páginas HTML por meio de templates e integrar a aplicação com arquivos, bancos de dados ou APIs externas.</p>
-  <p>Apesar de ser chamado de microframework, o Flask continua sendo um framework. O termo “micro” indica que ele possui uma estrutura mais simples e enxuta, oferecendo apenas os recursos essenciais para o desenvolvimento Web. Diferentemente de frameworks mais completos, como o Django, o Flask não impõe uma organização rígida ao projeto, dando mais liberdade ao desenvolvedor.</p>
-  <p>No projeto Biblioteca Pessoal, o Flask foi responsável por controlar as rotas da aplicação, renderizar as páginas HTML no back-end, processar os dados enviados pelos formulários e permitir a implementação das funcionalidades de CRUD. A aplicação permite cadastrar, listar, editar e excluir livros de uma biblioteca pessoal.</p>
-  <p>O usuário preenche os campos <strong>título</strong>, <strong>autor</strong>, <strong>nota</strong> e <strong>status de leitura</strong>. O campo autor é informado manualmente pelo usuário. A API é usada apenas para complementar o cadastro com dados externos do livro.</p>
-  <p>Além disso, o projeto utiliza persistência de dados em arquivo JSON, permitindo que as informações cadastradas sejam armazenadas mesmo após o encerramento da aplicação. Também foi implementado o consumo da API pública Open Library no back-end, utilizando Python e a biblioteca <code>requests</code>. Ao cadastrar ou editar um livro, o Flask envia o título para a API e busca informações complementares, como título retornado pela API e ano da primeira publicação, quantidade de edições encontradas e um ISBN de exemplo.</p>
-  <p>Dessa forma, o Flask foi uma escolha adequada para o projeto, pois possibilitou desenvolver uma aplicação simples, funcional e alinhada aos requisitos da atividade, demonstrando conceitos como rotas, templates, CRUD, persistência, processamento de dados e consumo de API no lado do servidor.</p>
+
+  <p>
+    O projeto desenvolvido chama-se <strong>Biblioteca Pessoal</strong>. Ele foi implementado
+    com o framework <strong>Flask</strong>, em Python.
+  </p>
+
+  <p>
+    O Flask é um framework Web back-end utilizado para criar aplicações Web em Python. Ele
+    permite definir rotas, receber requisições do usuário, processar dados no servidor,
+    renderizar páginas HTML por meio de templates e integrar a aplicação com arquivos,
+    bancos de dados ou APIs externas.
+  </p>
+
+  <p>
+    Apesar de ser chamado de microframework, o Flask continua sendo um framework. O termo
+    “micro” indica que ele possui uma estrutura mais simples e enxuta, oferecendo apenas os
+    recursos essenciais para o desenvolvimento Web.
+  </p>
+
+  <p>
+    No projeto Biblioteca Pessoal, o Flask foi responsável por controlar as rotas da aplicação,
+    renderizar as páginas HTML no back-end, processar os dados enviados pelos formulários e
+    permitir a implementação das funcionalidades de CRUD.
+  </p>
+
+  <p>
+    A aplicação permite cadastrar, listar, editar e excluir livros de uma biblioteca pessoal.
+    O usuário preenche os campos <strong>título</strong>, <strong>autor</strong>,
+    <strong>nota</strong> e <strong>status de leitura</strong>.
+  </p>
+
+  <p>
+    Além disso, o projeto utiliza persistência de dados em arquivo JSON, permitindo que as
+    informações cadastradas sejam armazenadas mesmo após o encerramento da aplicação.
+  </p>
+
+  <p>
+    Também foi implementado o consumo da API pública Open Library no back-end, utilizando
+    Python e a biblioteca <code>requests</code>.
+  </p>
 
   <h3>3.1 Funcionalidades implementadas</h3>
+
   <ul>
     <li><strong>CRUD:</strong> cadastro, listagem, edição e exclusão de livros.</li>
     <li><strong>Campos do cadastro:</strong> título, autor, nota e status de leitura.</li>
-    <li><strong>Consumo de API no backend:</strong> a aplicação consulta a API pública Open Library ao cadastrar ou editar um livro, usando o título informado pelo usuário.</li>
-    <li><strong>Dados vindos da API:</strong> título retornado pela API e ano da primeira publicação, quantidade de edições encontradas e ISBN de exemplo.</li>
-    <li><strong>Processamento de dados:</strong> cálculo do total de livros, quantidade de livros lidos e média das notas cadastradas.</li>
-    <li><strong>Persistência:</strong> os dados são armazenados no arquivo <code>data/livros.json</code>.</li>
-    <li><strong>Views/templates:</strong> as páginas HTML são renderizadas pelo Flask com Jinja2.</li>
+    <li><strong>Consumo de API no backend:</strong> consulta à API pública Open Library.</li>
+    <li><strong>Dados vindos da API:</strong> título, ano da primeira publicação, edições e ISBN.</li>
+    <li><strong>Processamento de dados:</strong> total de livros, livros lidos e média das notas.</li>
+    <li><strong>Persistência:</strong> dados armazenados em <code>data/livros.json</code>.</li>
+    <li><strong>Views/templates:</strong> páginas HTML renderizadas pelo Flask com Jinja2.</li>
     <li><strong>Interface:</strong> uso opcional de Bootstrap para facilitar a estilização.</li>
   </ul>
 
   <h3>3.2 Estrutura do projeto</h3>
+
   <pre><code>Biblioteca Pessoal/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── relatorio.html
 ├── data/
 │   └── livros.json
+├── static/
+│   └── style.css
 └── templates/
     ├── base.html
     ├── relatorio.html
@@ -90,6 +178,7 @@
     └── form.html</code></pre>
 
   <h3>3.3 Como executar</h3>
+
   <ol>
     <li>Instalar Python 3.10 ou superior.</li>
     <li>Criar ambiente virtual: <code>python -m venv .venv</code>.</li>
@@ -97,15 +186,17 @@
     <li>Instalar dependências: <code>pip install -r requirements.txt</code>.</li>
     <li>Executar: <code>python app.py</code>.</li>
     <li>Acessar o relatório: <code>http://127.0.0.1:5000</code>.</li>
-    <li>Clicar no botão <strong>Acessar o sisteminha Biblioteca Pessoal</strong> ou acessar diretamente: <code>http://127.0.0.1:5000/sistema</code>.</li>
+    <li>Acessar o sistema: <code>http://127.0.0.1:5000/sistema</code>.</li>
   </ol>
 
   <h3>3.4 Link público do repositório</h3>
+
   <div class="obs">
     <p><a href="#">link do repo</a></p>
   </div>
 
   <h2>4. Referências</h2>
+
   <ul>
     <li>Django Documentation: <a href="https://docs.djangoproject.com/">https://docs.djangoproject.com/</a></li>
     <li>Spring Boot Documentation: <a href="https://docs.spring.io/spring-boot/index.html">https://docs.spring.io/spring-boot/index.html</a></li>
